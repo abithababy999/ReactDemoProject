@@ -4,7 +4,6 @@ import Navbar from '../components/NavBar';
 import Card from '../components/Card';
 import Button from '../components/Button';
 import Badge from '../components/Badge';
-import { FiCheckCircle, FiRotateCcw } from 'react-icons/fi';
 import { Role, Difficulty } from '../types';
 
 const Results: React.FC = () => {
@@ -22,7 +21,12 @@ const Results: React.FC = () => {
       <Navbar />
       <div className="page">
         <div className="results-hero">
-          <FiCheckCircle size={48} className="results-icon" />
+          <div className="results-icon">
+            <svg width="48" height="48" fill="none" stroke="#22c55e" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
           <h1>Session complete</h1>
           <p>{answers.length} questions answered · {role} · {difficulty}</p>
         </div>
@@ -47,9 +51,12 @@ const Results: React.FC = () => {
 
         <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem' }}>
           <Button label="Practice again" onClick={() => navigate('/')} fullWidth />
-          <Button label="Retry same session" onClick={() => navigate('/practice', {
-            state: { role, difficulty }
-          })} variant="secondary" fullWidth />
+          <Button
+            label="Retry same session"
+            onClick={() => navigate('/practice', { state: { role, difficulty } })}
+            variant="secondary"
+            fullWidth
+          />
         </div>
       </div>
     </>

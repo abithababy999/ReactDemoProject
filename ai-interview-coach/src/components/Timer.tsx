@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { FiClock } from 'react-icons/fi';
 
 interface TimerProps {
   seconds: number;
@@ -26,7 +25,10 @@ const Timer: React.FC<TimerProps> = ({ seconds, onExpire }) => {
 
   return (
     <div className={`timer ${isLow ? 'timer--low' : ''}`}>
-      <FiClock size={16} />
+      <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
       <span>{mins}:{secs}</span>
     </div>
   );

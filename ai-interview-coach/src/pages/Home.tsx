@@ -3,17 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/NavBar';
 import Card from '../components/Card';
 import Button from '../components/Button';
-import Badge from '../components/Badge';
 import { Role, Difficulty } from '../types';
-import {
-  FiCode, FiServer, FiCheckSquare, FiLayers
-} from 'react-icons/fi';
 
-const roles: { value: Role; label: string; icon: React.ReactNode; desc: string }[] = [
-  { value: 'frontend', label: 'Frontend', icon: <FiCode size={24} />, desc: 'React, CSS, TypeScript' },
-  { value: 'backend',  label: 'Backend',  icon: <FiServer size={24} />, desc: 'Node, APIs, Databases' },
-  { value: 'qa',       label: 'QA Engineer', icon: <FiCheckSquare size={24} />, desc: 'Testing, Playwright, Jest' },
-  { value: 'fullstack',label: 'Full Stack',  icon: <FiLayers size={24} />, desc: 'End-to-end development' },
+const roles: { value: Role; label: string; icon: string; desc: string }[] = [
+  { value: 'frontend',  label: 'Frontend',   icon: '💻', desc: 'React, CSS, TypeScript' },
+  { value: 'backend',   label: 'Backend',    icon: '🖥️', desc: 'Node, APIs, Databases' },
+  { value: 'qa',        label: 'QA Engineer',icon: '✅', desc: 'Testing, Playwright, Jest' },
+  { value: 'fullstack', label: 'Full Stack', icon: '⚡', desc: 'End-to-end development' },
 ];
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard'];
